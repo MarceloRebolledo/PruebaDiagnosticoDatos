@@ -1,0 +1,5 @@
+altair==5.5.0
+pandas==2.2.3
+redis==5.2.1
+streamlit==1.44.1
+streamlit-autorefresh==1.0.1

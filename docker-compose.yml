@@ -1,0 +1,28 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+  miner:
+    build:
+      context: .
+      dockerfile: miner/Dockerfile
+    depends_on:
+      - redis
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  visualizer:
+    build:
+      context: .
+      dockerfile: visualizer/Dockerfile
+    depends_on:
+      - redis
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
